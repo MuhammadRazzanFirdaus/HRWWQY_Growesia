@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan - Growesia</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0d6093;
+            --secondary-tosca: #33b9bc;
+            --white: #fcfcfc;
+            --black: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--black);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+/* ===== NAVBAR STYLES ===== */
+.navbar-custom {
+    background: rgba(252, 252, 252, 0.95);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 8px 0;
+}
+
+.navbar-custom.scrolled {
+    background: var(--white);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    padding: 5px 0;
+}
+
+/* Container rapih */
+.navbar .container {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* ===== BRAND (LOGO) ===== */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-blue) !important;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand img {
+    height: 60px;
+    width: auto;
+    display: block;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+    color: var(--secondary-tosca) !important;
+}
+
+/* ===== NAV LINKS ===== */
+.nav-link {
+    color: var(--primary-blue) !important;
+    font-weight: 500;
+    margin: 0 15px;
+    position: relative;
+    transition: all 0.3s ease;
+    padding: 8px 0;
+    line-height: 1.5;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 4px;
+    left: 50%;
+    background-color: var(--secondary-tosca);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link:hover {
+    color: var(--secondary-tosca) !important;
+}
+
+.nav-link.active {
+    color: var(--secondary-tosca) !important;
+    font-weight: 600;
+}
+
+/* Navbar toggler custom */
+.navbar-toggler {
+    border: none;
+    outline: none;
+    background-color: var(--primary-blue);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.navbar-toggler:hover {
+    background-color: var(--secondary-tosca);
+}
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-tosca) 100%);
+            padding: 150px 0 100px;
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -150px;
+            right: -100px;
+        }
+        
+        .page-header h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .page-header p {
+            font-size: 20px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* ===== SECTION STYLES ===== */
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .section-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 60px;
+            line-height: 1.8;
+        }
+        
+        /* ===== SERVICE DETAIL CARD ===== */
+        .service-detail {
+            background-color: var(--white);
+            border-radius: 25px;
+            padding: 50px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+        }
+        
+        .service-detail:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+        
+        .service-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .service-icon-large {
+            width: 100px;
+            height: 100px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin-right: 30px;
+            flex-shrink: 0;
+        }
+        
+        .service-detail:nth-child(even) .service-icon-large {
+            background-color: var(--secondary-tosca);
+        }
+        
+        .service-header-text h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .service-header-text p {
+            font-size: 16px;
+            color: #666;
+            margin: 0;
+        }
+        
+        .service-content p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+        }
+        
+        .feature-list li {
+            padding: 12px 0;
+            font-size: 16px;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-list li i {
+            color: var(--secondary-tosca);
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        
+        .price-tag {
+            display: inline-block;
+            background-color: var(--secondary-tosca);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+        
+        .btn-custom {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        
+        .btn-primary-custom {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: var(--secondary-tosca);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* ===== PRICING SECTION ===== */
+        .pricing-section {
+            background-color: #f8f9fa;
+        }
+        
+        .pricing-card {
+            background-color: var(--white);
+            border-radius: 25px;
+            padding: 50px 40px;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            height: 100%;
+            position: relative;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+        
+        .pricing-card.featured {
+            border: 3px solid var(--secondary-tosca);
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--secondary-tosca);
+            color: var(--white);
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .pricing-card h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .pricing-card .price {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .pricing-card .price span {
+            font-size: 18px;
+            font-weight: 500;
+            color: #666;
+        }
+        
+        .pricing-card .period {
+            font-size: 16px;
+            color: #777;
+            margin-bottom: 30px;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .pricing-features li {
+            padding: 12px 0;
+            font-size: 15px;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pricing-features li i {
+            color: var(--secondary-tosca);
+            font-size: 20px;
+            margin-right: 12px;
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+        
+        .footer-description {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .footer-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--secondary-tosca);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--secondary-tosca);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary-tosca);
+            transform: translateY(-5px);
+            color: var(--white);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 50px;
+            padding-top: 25px;
+            text-align: center;
+        }
+        
+        .footer-bottom p {
+            font-size: 14px;
+            opacity: 0.7;
+            margin: 0;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .section-padding {
+                padding: 60px 0;
+            }
+            
+            .service-detail {
+                padding: 30px 20px;
+            }
+            
+            .service-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .service-icon-large {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .service-header-text h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <img src="image/logo.png" alt="Growesia Logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+                <li class="nav-item"><a class="nav-link active" href="layanan.html">Layanan</a></li>
+                <li class="nav-item"><a class="nav-link" href="portofolio.html">Portofolio</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-down">Layanan Kami</h1>
+            <p data-aos="fade-up" data-aos-delay="100">Solusi Digital Lengkap untuk Pertumbuhan UMKM Anda</p>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES DETAIL SECTION ===== -->
+    <section class="section-padding">
+        <div class="container">
+            
+            <!-- Service 1: Website UMKM -->
+            <div class="service-detail" id="website" data-aos="fade-up">
+                <div class="service-header">
+                    <div class="service-icon-large">
+                        <i class="bi bi-globe"></i>
+                    </div>
+                    <div class="service-header-text">
+                        <h2>Website UMKM Profesional</h2>
+                        <p>Bangun Kehadiran Online yang Profesional dan Terpercaya</p>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <p>Website adalah wajah digital bisnis Anda. Kami membantu UMKM memiliki website profesional yang tidak hanya menarik secara visual, tetapi juga fungsional dan mudah digunakan. Setiap website dirancang khusus sesuai dengan identitas brand dan kebutuhan bisnis Anda.</p>
+                    
+                    <p>Dengan website yang responsif dan optimal di semua perangkat, pelanggan dapat mengakses informasi bisnis Anda kapan saja dan di mana saja. Ini membuka peluang untuk menjangkau pasar yang lebih luas dan meningkatkan kredibilitas bisnis Anda.</p>
+                    
+                    <h4 style="color: var(--primary-blue); margin-top: 30px; margin-bottom: 20px;">Fitur yang Anda Dapatkan:</h4>
+                    <ul class="feature-list">
+                        <li><i class="bi bi-check-circle-fill"></i> Desain Custom Sesuai Brand Identity</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Responsive Design (Mobile, Tablet, Desktop)</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Loading Speed Optimal</li>
+                        <li><i class="bi bi-check-circle-fill"></i> SEO Friendly Structure</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Content Management System (CMS)</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Formulir Kontak & WhatsApp Integration</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Google Maps Integration</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Social Media Integration</li>
+                        <li><i class="bi bi-check-circle-fill"></i> SSL Certificate (Keamanan HTTPS)</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Free Maintenance 3 Bulan</li>
+                    </ul>
+                    
+                    <div class="price-tag">Mulai dari Rp 2.500.000</div>
+                    <a href="kontak.html" class="btn-custom btn-primary-custom">Konsultasi Gratis</a>
+                </div>
+            </div>
+
+            <!-- Service 2: Branding Digital -->
+            <div class="service-detail" id="branding" data-aos="fade-up">
+                <div class="service-header">
+                    <div class="service-icon-large">
+                        <i class="bi bi-palette"></i>
+                    </div>
+                    <div class="service-header-text">
+                        <h2>Branding Digital</h2>
+                        <p>Ciptakan Identitas Brand yang Kuat dan Berkesan</p>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <p>Brand yang kuat adalah aset berharga untuk bisnis. Kami membantu UMKM membangun identitas visual yang konsisten dan memorable, mulai dari logo, pemilihan warna, tipografi, hingga brand guidelines yang komprehensif.</p>
+                    
+                    <p>Identitas brand yang profesional tidak hanya membuat bisnis Anda terlihat lebih kredibel, tetapi juga membantu pelanggan mengingat dan mengenali produk atau layanan Anda di tengah persaingan pasar.</p>
+                    
+                    <h4 style="color: var(--primary-blue); margin-top: 30px; margin-bottom: 20px;">Paket Branding Meliputi:</h4>
+                    <ul class="feature-list">
+                        <li><i class="bi bi-check-circle-fill"></i> Logo Design (3 Konsep Pilihan)</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Color Palette Development</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Typography Selection</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Brand Guidelines Document</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Business Card Design</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Social Media Template</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Packaging Design (Optional)</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Stationery Design</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Brand Story Development</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Revisi Unlimited hingga Approve</li>
+                    </ul>
+                    
+                    <div class="price-tag">Mulai dari Rp 3.000.000</div>
+                    <a href="kontak.html" class="btn-custom btn-primary-custom">Mulai Branding</a>
+                </div>
+            </div>
+
+            <!-- Service 3: SEO & Optimasi -->
+            <div class="service-detail" id="seo" data-aos="fade-up">
+                <div class="service-header">
+                    <div class="service-icon-large">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <div class="service-header-text">
+                        <h2>SEO & Optimasi Website</h2>
+                        <p>Tingkatkan Visibilitas Online dan Raih Lebih Banyak Pelanggan</p>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <p>Memiliki website saja tidak cukup jika tidak ditemukan oleh calon pelanggan. Layanan SEO kami membantu website UMKM Anda muncul di halaman pertama Google untuk kata kunci yang relevan dengan bisnis Anda.</p>
+                    
+                    <p>Dengan strategi SEO yang tepat, website Anda akan mendapatkan traffic organik yang berkualitas, meningkatkan brand awareness, dan pada akhirnya meningkatkan penjualan tanpa harus mengeluarkan biaya iklan yang besar.</p>
+                    
+                    <h4 style="color: var(--primary-blue); margin-top: 30px; margin-bottom: 20px;">Strategi SEO Kami:</h4>
+                    <ul class="feature-list">
+                        <li><i class="bi bi-check-circle-fill"></i> Keyword Research & Analysis</li>
+                        <li><i class="bi bi-check-circle-fill"></i> On-Page SEO Optimization</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Technical SEO Audit</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Content Optimization</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Meta Tags Optimization</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Internal Linking Strategy</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Google My Business Setup</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Local SEO Optimization</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Performance Monitoring & Reporting</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Competitor Analysis</li>
+                    </ul>
+                    
+                    <div class="price-tag">Mulai dari Rp 1.500.000/bulan</div>
+                    <a href="kontak.html" class="btn-custom btn-primary-custom">Tingkatkan SEO</a>
+                </div>
+            </div>
+
+            <!-- Service 4: E-Commerce Solution -->
+            <div class="service-detail" id="ecommerce" data-aos="fade-up">
+                <div class="service-header">
+                    <div class="service-icon-large">
+                        <i class="bi bi-cart-check"></i>
+                    </div>
+                    <div class="service-header-text">
+                        <h2>E-Commerce Solution</h2>
+                        <p>Bangun Toko Online yang Powerful dan User-Friendly</p>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <p>Transformasikan bisnis offline Anda menjadi toko online yang dapat beroperasi 24/7. Platform e-commerce kami dirancang khusus untuk UMKM dengan fitur lengkap namun mudah dikelola, bahkan untuk pemula sekalipun.</p>
+                    
+                    <p>Dari katalog produk yang menarik, sistem pembayaran yang aman, hingga manajemen pesanan yang efisien, semua tersedia dalam satu platform yang terintegrasi. Mulai jual online dan jangkau pelanggan di seluruh Indonesia.</p>
+                    
+                    <h4 style="color: var(--primary-blue); margin-top: 30px; margin-bottom: 20px;">Fitur E-Commerce:</h4>
+                    <ul class="feature-list">
+                        <li><i class="bi bi-check-circle-fill"></i> Product Catalog Management</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Shopping Cart System</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Multiple Payment Gateway</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Order Management System</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Inventory Tracking</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Customer Account Management</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Shipping Integration (JNE, J&T, dll)</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Discount & Promo Code System</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Sales Report & Analytics</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Product Review System</li>
+                    </ul>
+                    
+                    <div class="price-tag">Mulai dari Rp 4.500.000</div>
+                    <a href="kontak.html" class="btn-custom btn-primary-custom">Buat Toko Online</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== PRICING SECTION ===== -->
+    <section class="pricing-section section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">Paket Harga</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Pilih paket yang sesuai dengan kebutuhan dan budget bisnis Anda</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="pricing-card">
+                        <h3>Starter</h3>
+                        <div class="price">2.5<span>jt</span></div>
+                        <div class="period">One-time payment</div>
+                        <ul class="pricing-features">
+                            <li><i class="bi bi-check-circle-fill"></i> Website 5 Halaman</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Responsive Design</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Basic SEO</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Contact Form</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Social Media Links</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Free Domain .com (1 tahun)</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Free Hosting (1 tahun)</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Google Analytics Setup</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Maintenance 6 Bulan</li>
+                        </ul>
+                        <a href="kontak.html" class="btn-custom btn-primary-custom">Pilih Paket</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="pricing-card">
+                        <h3>Enterprise</h3>
+                        <div class="price">Custom</div>
+                        <div class="period">Contact us for pricing</div>
+                        <ul class="pricing-features">
+                            <li><i class="bi bi-check-circle-fill"></i> Unlimited Pages</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Full E-Commerce</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Custom Features</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Payment Gateway</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Advanced Analytics</li>
+                            <li><i class="bi bi-check-circle-fill"></i> CRM Integration</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Priority Support</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Dedicated Account Manager</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Maintenance 12 Bulan</li>
+                        </ul>
+                        <a href="kontak.html" class="btn-custom btn-primary-custom">Hubungi Kami</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                    <div class="footer-logo">Growesia</div>
+                    <p class="footer-description">Platform digital terpercaya yang membantu UMKM lokal Indonesia memiliki website profesional untuk mengembangkan bisnis di era digital.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h4 class="footer-title">Menu Cepat</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="tentang.html">Tentang Kami</a></li>
+                        <li><a href="layanan.html">Layanan</a></li>
+                        <li><a href="portofolio.html">Portofolio</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h4 class="footer-title">Layanan</h4>
+                    <ul class="footer-links">
+                        <li><a href="layanan.html#website">Website UMKM</a></li>
+                        <li><a href="layanan.html#branding">Branding Digital</a></li>
+                        <li><a href="layanan.html#seo">SEO & Optimasi</a></li>
+                        <li><a href="layanan.html#ecommerce">E-Commerce</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="footer-title">Kontak</h4>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-geo-alt me-2"></i>Jakarta, Indonesia</li>
+                        <li><i class="bi bi-envelope me-2"></i>info@growesia.com</li>
+                        <li><i class="bi bi-telephone me-2"></i>+62 812 3456 7890</li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="kontak.html">Hubungi Kami</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Growesia. All Rights Reserved. Designed with <i class="bi bi-heart-fill" style="color: var(--secondary-tosca);"></i> for Indonesian UMKM</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Initialize AOS Animation
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>

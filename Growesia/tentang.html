@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - Growesia</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0d6093;
+            --secondary-tosca: #33b9bc;
+            --white: #fcfcfc;
+            --black: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--black);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        
+/* ===== NAVBAR STYLES ===== */
+.navbar-custom {
+    background: rgba(252, 252, 252, 0.95);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 8px 0;
+}
+
+.navbar-custom.scrolled {
+    background: var(--white);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    padding: 5px 0;
+}
+
+/* Container rapih */
+.navbar .container {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* ===== BRAND (LOGO) ===== */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-blue) !important;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand img {
+    height: 60px;
+    width: auto;
+    display: block;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+    color: var(--secondary-tosca) !important;
+}
+
+/* ===== NAV LINKS ===== */
+.nav-link {
+    color: var(--primary-blue) !important;
+    font-weight: 500;
+    margin: 0 15px;
+    position: relative;
+    transition: all 0.3s ease;
+    padding: 8px 0;
+    line-height: 1.5;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 4px;
+    left: 50%;
+    background-color: var(--secondary-tosca);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link:hover {
+    color: var(--secondary-tosca) !important;
+}
+
+.nav-link.active {
+    color: var(--secondary-tosca) !important;
+    font-weight: 600;
+}
+
+/* Navbar toggler custom */
+.navbar-toggler {
+    border: none;
+    outline: none;
+    background-color: var(--primary-blue);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.navbar-toggler:hover {
+    background-color: var(--secondary-tosca);
+}
+
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-tosca) 100%);
+            padding: 150px 0 100px;
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -150px;
+            right: -100px;
+        }
+        
+        .page-header h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .page-header p {
+            font-size: 20px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* ===== SECTION STYLES ===== */
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background-color: var(--secondary-tosca);
+            bottom: -10px;
+            left: 0;
+        }
+        
+        .section-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 60px;
+            line-height: 1.8;
+        }
+        
+        /* ===== STORY SECTION ===== */
+        .story-section {
+            background-color: var(--white);
+        }
+        
+        .story-content p {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .highlight-box {
+            background-color: var(--secondary-tosca);
+            color: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+        
+        .highlight-box h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .highlight-box p {
+            font-size: 16px;
+            margin-bottom: 0;
+            opacity: 0.95;
+        }
+        
+        /* ===== VALUES SECTION ===== */
+        .values-section {
+            background-color: #f8f9fa;
+        }
+        
+        .value-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 36px;
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover .value-icon {
+            background-color: var(--secondary-tosca);
+            transform: scale(1.1);
+        }
+        
+        .value-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .value-card p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        /* ===== TEAM SECTION ===== */
+        .team-section {
+            background-color: var(--white);
+        }
+        
+        .team-card {
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .team-avatar {
+            width: 200px;
+            height: 200px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 72px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .team-card:hover .team-avatar {
+            background-color: var(--secondary-tosca);
+            transform: scale(1.05);
+        }
+        
+        .team-card h4 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .team-card p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background-color: #f0f0f0;
+            color: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--secondary-tosca);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+        
+        .footer-description {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .footer-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--secondary-tosca);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--secondary-tosca);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary-tosca);
+            transform: translateY(-5px);
+            color: var(--white);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 50px;
+            padding-top: 25px;
+            text-align: center;
+        }
+        
+        .footer-bottom p {
+            font-size: 14px;
+            opacity: 0.7;
+            margin: 0;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .section-padding {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <img src="image/logo.png" alt="Growesia Logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="tentang.html">Tentang</a></li>
+                <li class="nav-item"><a class="nav-link" href="layanan.html">Layanan</a></li>
+                <li class="nav-item"><a class="nav-link" href="portofolio.html">Portofolio</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-down">Tentang Growesia</h1>
+            <p data-aos="fade-up" data-aos-delay="100">Membangun Masa Depan Digital untuk UMKM Indonesia</p>
+        </div>
+    </section>
+
+    <!-- ===== STORY SECTION ===== -->
+    <section class="story-section section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <h2 class="section-title">Cerita Kami</h2>
+                    <div class="story-content">
+                        <p>Growesia lahir dari kepedulian mendalam terhadap perjuangan UMKM lokal Indonesia yang kesulitan bersaing di era digital. Kami melihat banyak usaha kecil dan menengah yang memiliki produk berkualitas, namun terkendala dalam menjangkau pasar yang lebih luas karena keterbatasan akses teknologi dan pengetahuan digital.</p>
+                        
+                        <p>Didirikan pada tahun 2022, Growesia hadir sebagai solusi untuk menjembatani kesenjangan digital ini. Kami percaya bahwa setiap UMKM, tidak peduli seberapa kecil, berhak memiliki kehadiran online yang profesional dan dapat bersaing dengan pemain besar di industri mereka.</p>
+                        
+                        <p>Dengan tim yang berpengalaman di bidang web development, digital marketing, dan business strategy, kami berkomitmen untuk memberikan layanan terbaik dengan harga yang terjangkau. Kami tidak hanya membuat website, tetapi juga menjadi partner pertumbuhan digital bagi UMKM Indonesia.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div style="width: 100%; height: 450px; background-color: var(--primary-blue); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 150px; color: var(--white);">
+                        <i class="bi bi-people"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-12" data-aos="fade-up">
+                    <div class="highlight-box">
+                        <h3>Visi Kami</h3>
+                        <p>Menjadi platform digital terdepan yang memberdayakan UMKM Indonesia untuk bertransformasi digital dan bersaing di pasar global, serta turut berkontribusi dalam pertumbuhan ekonomi nasional melalui digitalisasi sektor UMKM.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VALUES SECTION ===== -->
+    <section class="values-section section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">Nilai-Nilai Kami</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Prinsip yang menjadi fondasi setiap langkah Growesia</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="bi bi-heart-fill"></i>
+                        </div>
+                        <h3>Fokus pada UMKM</h3>
+                        <p>Kami memahami keunikan dan tantangan UMKM. Setiap solusi dirancang khusus untuk memenuhi kebutuhan dan budget usaha kecil dan menengah.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <h3>Kualitas Premium</h3>
+                        <p>Kami tidak pernah berkompromi dengan kualitas. Setiap website dibuat dengan standar profesional tinggi, desain modern, dan performa optimal.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h3>Transparansi</h3>
+                        <p>Kami menjalankan bisnis dengan integritas penuh. Harga jelas, proses terbuka, dan komunikasi yang jujur dengan setiap klien.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="bi bi-lightbulb-fill"></i>
+                        </div>
+                        <h3>Inovasi Berkelanjutan</h3>
+                        <p>Teknologi terus berkembang, begitu juga kami. Kami selalu mengadopsi teknologi terbaru untuk memberikan solusi terbaik bagi klien.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <h3>Partnership</h3>
+                        <p>Kami bukan hanya vendor, tapi partner bisnis. Kesuksesan klien adalah kesuksesan kami, dan kami berkomitmen untuk tumbuh bersama.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                        </div>
+                        <h3>Responsif & Cepat</h3>
+                        <p>Kami memahami bahwa waktu sangat berharga. Respon cepat dan pengerjaan efisien adalah komitmen kami kepada setiap klien.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TEAM SECTION ===== -->
+    <section class="team-section section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">Tim Kami</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Orang-orang hebat di balik kesuksesan Growesia</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-card">
+                        <div class="team-avatar">AR</div>
+                        <h4>Andi Rahmat</h4>
+                        <p>CEO & Founder</p>
+                        <div class="team-social">
+                            <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="bi bi-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="team-card">
+                        <div class="team-avatar">SP</div>
+                        <h4>Sari Puspita</h4>
+                        <p>Lead Designer</p>
+                        <div class="team-social">
+                            <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="bi bi-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="team-card">
+                        <div class="team-avatar">BW</div>
+                        <h4>Budi Wijaya</h4>
+                        <p>Head of Development</p>
+                        <div class="team-social">
+                            <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="social-link"><i class="bi bi-github"></i></a>
+                            <a href="#" class="social-link"><i class="bi bi-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="team-card">
+                        <div class="team-avatar">DN</div>
+                        <h4>Dina Novita</h4>
+                        <p>Marketing Manager</p>
+                        <div class="team-social">
+                            <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="bi bi-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                    <div class="footer-logo">Growesia</div>
+                    <p class="footer-description">Platform digital terpercaya yang membantu UMKM lokal Indonesia memiliki website profesional untuk mengembangkan bisnis di era digital.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h4 class="footer-title">Menu Cepat</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="tentang.html">Tentang Kami</a></li>
+                        <li><a href="layanan.html">Layanan</a></li>
+                        <li><a href="portofolio.html">Portofolio</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h4 class="footer-title">Layanan</h4>
+                    <ul class="footer-links">
+                        <li><a href="layanan.html#website">Website UMKM</a></li>
+                        <li><a href="layanan.html#branding">Branding Digital</a></li>
+                        <li><a href="layanan.html#seo">SEO & Optimasi</a></li>
+                        <li><a href="layanan.html#ecommerce">E-Commerce</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="footer-title">Kontak</h4>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-geo-alt me-2"></i>Jakarta, Indonesia</li>
+                        <li><i class="bi bi-envelope me-2"></i>info@growesia.com</li>
+                        <li><i class="bi bi-telephone me-2"></i>+62 812 3456 7890</li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="kontak.html">Hubungi Kami</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Growesia. All Rights Reserved. Designed with <i class="bi bi-heart-fill" style="color: var(--secondary-tosca);"></i> for Indonesian UMKM</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Initialize AOS Animation
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>
